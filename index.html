@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dungeonbloom</title>
+<meta name="description" content="A high fantasy roguelite idle RPG. Fight, train, and dive into dungeons that bloom overnight.">
+<meta name="theme-color" content="#1b1029">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@500;700;800&family=Almendra:wght@700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app" inert>
+  <section id="stage" aria-label="Battle">
+    <header id="hud">
+      <button class="face" data-a="tab:hero" aria-label="Open your hero"><canvas id="face"></canvas></button>
+      <div class="who"><div class="who-line"><b id="hud-name"></b><span id="hud-lvl"></span></div><div class="xp"><i id="hud-xp"></i></div><div id="hud-pow"></div></div>
+      <div class="purse"><span class="pill" title="Gold"><span id="pic-gold"></span><b id="hud-gold">0</b></span><span class="pill" title="Petals"><span id="pic-petals"></span><b id="hud-petals">0</b></span></div>
+      <button class="round" data-a="quests" aria-label="Daily quests"><span id="pic-quests"></span><i class="dot" id="dot-quests" hidden></i></button>
+      <button class="round" data-a="menu" aria-label="Menu"><span id="pic-menu"></span><i class="dot" id="dot-menu" hidden></i></button>
+    </header>
+    <div id="arena">
+      <canvas id="cv" aria-label="Tap to strike"></canvas>
+      <div id="place"><b id="place-name"></b><span id="place-sub"></span><div id="pips"></div></div>
+      <button id="speed" data-a="speed" aria-label="Game speed"></button>
+      <button id="retry" data-a="retry" hidden></button>
+      <div id="toasts" aria-live="polite"></div>
+    </div>
+    <div id="skills"></div>
+  </section>
+  <section id="side" aria-label="Game panels">
+    <button id="journey" data-a="journey"></button>
+    <main id="panel" tabindex="-1"></main>
+    <nav id="nav"></nav>
+    <div id="sheet" hidden></div>
+  </section>
+</div>
+<div id="modal" hidden></div>
+<div id="title">
+  <div class="title-art"></div>
+  <img class="logo" src="icons/logo.webp" alt="Dungeonbloom">
+  <div class="title-menu">
+    <button class="btn big" data-a="play" id="play"></button>
+    <p id="title-sub"></p>
+  </div>
+</div>
+<noscript>Dungeonbloom needs JavaScript to run.</noscript>
+<script src="js/data.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/core.js"></script>
+<script src="js/art.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/arena.js"></script>
+<script src="js/ui.js"></script>
+</body>
+</html>

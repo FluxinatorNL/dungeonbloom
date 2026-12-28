@@ -1,0 +1,7 @@
+<!doctype html><meta charset="utf-8"><title>Dungeonbloom art sheet</title><style>body{background:#6a5a90;margin:8px;font:12px sans-serif;color:#fff}canvas.f{width:150px;height:130px;background:#7d6ca8;margin:3px}div{display:inline-block;text-align:center}</style>
+<body><script src="../js/data.js"></script><script src="../js/art.js"></script><script>
+const add=(n,a,p,o)=>{const d=document.createElement('div'),c=document.createElement('canvas');c.className='f';d.append(c,document.createElement('br'),n);document.body.append(d);portrait(c,a,p,o)};
+for(const h in HEROES)add(h,h,null,{scale:.85});for(const h in PETS)add(h,PETS[h].art,null,{scale:1.1});
+for(const m in MONSTERS){const M=MONSTERS[m];add(M.name,M.art,M.pal,{flip:true,boss:M.boss,scale:M.boss?.95:1.1})}
+for(const R of [...REALMS,...DUNGEONS.map(d=>d.theme)]){const s=paintScene(R,390,280,1);const c=document.createElement('canvas');c.width=390;c.height=280;c.style.margin='4px';const x=c.getContext('2d');for(const l of ['sky','far','mid','ground'])x.drawImage(s[l],0,0);document.body.append(c)}
+</script>

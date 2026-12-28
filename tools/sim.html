@@ -1,0 +1,34 @@
+<!doctype html><meta charset="utf-8"><title>Dungeonbloom balance simulator</title>
+<pre id="o">Open the console and run: sim(3)</pre>
+<script src="../js/data.js"></script><script src="../js/engine.js"></script><script src="../js/core.js"></script>
+<script>
+/* Plays `hours` of the game with a simple but sensible bot. Nothing is saved. */
+save = () => {};
+function sim(hours, o = {}) {
+  S = newSave(); S.set.explore = true; G.b = null; G.cds = null; G.summary = null; G.wait = 0; G.bloom = 0; rollDay();
+  const log = [], runs = []; let t = 0, nextLog = 0, nextRun = 600, act = 0, stats = { win: 0, lose: 0 };
+  HOOK.note = (k, d) => { if (k === 'runEnd') { runs.push(`${(t / 60).toFixed(0)}m ${d.name} T${d.tier} ${d.win ? 'WIN' : 'lost@' + d.room} +${d.petals}`); stats[d.win ? 'win' : 'lose']++; } };
+  while (t < hours * 3600) {
+    tick(0.1); t += 0.1; act += 0.1;
+    if (G.summary) { G.summary = null; }
+    if (act >= 2) {
+      act = 0;
+      while (journeyNow() && journeyNow().done) claimJourney();
+      if (S.bag.length) { equipBest(); scrapWorse(); }
+      for (let i = 0; i < 4; i++) { const k = Object.keys(SLOTS).sort((a, b) => S.slots[a].up - S.slots[b].up).find(canUp); if (!k) break; upgrade(k); }
+      const order = ['mining', 'sword', 'tough', 'herbs', 'swift', 'focus', 'fishing'];
+      const want = order.slice().sort((a, b) => S.skills[a].l - S.skills[b].l).slice(0, trainSlots());
+      if (!S.train.length || Math.random() < 0.01) S.train = want;
+      brew(); feedPet(S.pet);
+      const gk = Object.keys(GROVE).filter(k => grove(k) < GROVE[k].max && groveTotal(S) >= GROVE[k].req).sort((a, b) => groveCost(a) - groveCost(b))[0]; if (gk) growGrove(gk);
+      if (G.b && !o.noBurst) { G.b.bloomBurst(); if (Math.random() < (o.parry ?? 0.5)) { const w = G.b.foes.find(f => f.wind > 0 && f.hp > 0); if (w) G.b.tap(); } }
+      if (!inRun() && t > nextRun && dngOpen('hollow') && !o.noRuns) {
+        const c = DUNGEONS.filter(d => dngOpen(d.id)).map(d => ({ d, n: dngLevel(d.id, dngTiers(d.id)) })).sort((a, b) => a.n - b.n)[0];
+        startRun(c.d.id, dngTiers(c.d.id)); nextRun = t + (o.every || 900);
+      }
+    }
+    if (t >= nextLog) { nextLog += hours * 3600 / (o.rows || 14); log.push(`${(t / 60).toFixed(0)}m st${S.best} L${S.lvl} up${Object.values(S.slots).map(x => x.up).join('/')} g${fmt(S.gold)} ore${S.ore} pow${powerOf(calcStats()).toFixed(0)} petals${S.petals} grove${groveTotal(S)} sk${Object.values(S.skills).map(k => k.l).join('/')} j${S.journey}`); }
+  }
+  return log.concat(runs.slice(0, 40), JSON.stringify(stats)).join('\n');
+}
+</script>
